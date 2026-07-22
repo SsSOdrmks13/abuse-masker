@@ -1,0 +1,9 @@
+# One abuse word/phrase per line. Lines starting with # are ignored.
+# This file is the local fallback used on first boot, and mirrors what an
+# admin would maintain in the S3 bucket (e.g. s3://my-bucket/abuse-words.txt).
+idiot
+stupid
+jerk
+dumb
+moron
+badword

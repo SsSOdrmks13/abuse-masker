@@ -1,0 +1,17 @@
+{
+  "name": "abuse-masker",
+  "version": "1.0.0",
+  "description": "Real-time chat abuse masker using an in-memory Trie (no separate microservice).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test:trie": "node test-trie.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  },
+  "optionalDependencies": {
+    "@aws-sdk/client-s3": "^3.600.0"
+  }
+}

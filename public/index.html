@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Live Chat - Abuse Masker Demo</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+  #messages { list-style: none; padding: 0; height: 360px; overflow-y: auto; border: 1px solid #8884; border-radius: 8px; padding: 12px; }
+  #messages li { margin-bottom: 8px; }
+  #messages li.filtered { color: #d9534f; }
+  #messages .user { font-weight: 600; margin-right: 6px; }
+  form { display: flex; gap: 8px; margin-top: 12px; }
+  input[type=text] { flex: 1; padding: 8px; }
+  button { padding: 8px 16px; }
+</style>
+</head>
+<body>
+  <h2>Live Stream Chat (masking demo)</h2>
+  <p>Open this page in two tabs to see broadcast + masking happen in real time.</p>
+  <ul id="messages"></ul>
+  <form id="form">
+    <input id="input" type="text" autocomplete="off" placeholder="Say something..." />
+    <button type="submit">Send</button>
+  </form>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+  <script>
+    const username = 'user-' + Math.floor(Math.random() * 1000);
+    const socket = io({ query: { username } });
+
+    const form = document.getElementById('form');
+    const input = document.getElementById('input');
+    const messages = document.getElementById('messages');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!input.value) return;
+      socket.emit('chat message', input.value);
+      input.value = '';
+    });
+
+    socket.on('chat message', (msg) => {
+      const li = document.createElement('li');
+      if (msg.wasFiltered) li.classList.add('filtered');
+      const userSpan = document.createElement('span');
+      userSpan.className = 'user';
+      userSpan.textContent = msg.username + ':';
+      li.appendChild(userSpan);
+      li.appendChild(document.createTextNode(msg.text));
+      messages.appendChild(li);
+      messages.scrollTop = messages.scrollHeight;
+    });
+  </script>
+</body>
+</html>
